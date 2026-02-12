@@ -23,18 +23,27 @@
   margin: 5px 0;
 }
 
+/* Kitchen Layout */
+.kitchen-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
 .ingredients-section h2,
-.actions-section h2 {
+.stations-section h2 {
   color: #ff69b4;
   margin-bottom: 15px;
   font-size: 1.3rem;
+  text-align: center;
 }
 
+/* Ingredients */
 .ingredients {
   display: flex;
   gap: 20px;
   justify-content: center;
-  margin-bottom: 30px;
   flex-wrap: wrap;
 }
 
@@ -43,26 +52,42 @@
   border: 3px solid #ffc0cb;
   border-radius: 15px;
   padding: 20px;
-  cursor: pointer;
   transition: all 0.3s ease;
-  min-width: 150px;
+  min-width: 130px;
   text-align: center;
 }
 
-.ingredient:hover {
-  transform: translateY(-5px);
+.ingredient.draggable {
+  cursor: grab;
+}
+
+.ingredient.draggable:hover {
+  transform: translateY(-5px) scale(1.05);
   box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
 }
 
-.ingredient.selected {
-  border-color: #ff1493;
-  background: #ffe0f0;
-  transform: scale(1.05);
+.ingredient.draggable:active {
+  cursor: grabbing;
+  transform: scale(0.95);
 }
 
-.ingredient.prepared {
-  background: #e8f5e9;
-  border-color: #81c784;
+.ingredient.used {
+  opacity: 0.3;
+  background: #f0f0f0;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+.ingredient.burnt {
+  background: #ffebee;
+  border-color: #ef5350;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
 }
 
 .ingredient-icon {
@@ -73,39 +98,291 @@
 .ingredient-label {
   font-weight: 600;
   color: #333;
+  font-size: 0.9rem;
 }
 
-.actions {
-  display: flex;
+/* Cooking Stations */
+.stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   justify-content: center;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
 }
 
-.action-button {
+.station {
+  background: #f8f8f8;
+  border: 3px dashed #ccc;
+  border-radius: 20px;
+  padding: 25px;
+  min-width: 200px;
+  min-height: 180px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.station.drag-over {
+  background: #ffe0f0;
+  border-color: #ff69b4;
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+}
+
+.station.active {
+  background: white;
+  border-style: solid;
+  border-color: #ff69b4;
+}
+
+.station.burnt {
+  background: #ffebee;
+  border-color: #ef5350;
+  animation: flashRed 0.5s infinite;
+}
+
+@keyframes flashRed {
+  0%, 100% {
+    background: #ffebee;
+    border-color: #ef5350;
+  }
+  50% {
+    background: #ff5252;
+    border-color: #d32f2f;
+  }
+}
+
+.station-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.station-label {
+  font-weight: 700;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+/* Cooking Status */
+.cooking-status {
+  margin-top: 15px;
+}
+
+.ingredient-cooking {
+  font-size: 2.5rem;
+  animation: wiggle 0.5s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.progress-bar {
+  background: #e0e0e0;
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #81c784 0%, #66bb6a 100%);
+  height: 100%;
+  transition: width 0.1s linear;
+  border-radius: 10px;
+}
+
+.progress-fill.warning {
+  background: linear-gradient(90deg, #ff9800 0%, #ff5722 100%);
+  animation: pulse-progress 0.5s infinite;
+}
+
+@keyframes pulse-progress {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.status-text {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+/* Done State */
+.ingredient-done {
+  margin-top: 15px;
+}
+
+.ingredient-done.draggable-done {
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.ingredient-done.draggable-done:hover {
+  transform: scale(1.1);
+}
+
+.ingredient-done.draggable-done:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.done-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.done-label {
+  font-weight: 700;
+  color: #66bb6a;
+  font-size: 1rem;
+}
+
+.drag-hint {
+  font-size: 0.75rem;
+  color: #ff69b4;
+  margin-top: 5px;
+  font-weight: 600;
+  animation: bounce-hint 1s infinite;
+}
+
+@keyframes bounce-hint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.ingredient-plated {
+  margin-top: 15px;
+}
+
+.plated-label {
+  font-weight: 700;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Burnt State */
+.ingredient-burnt {
+  margin-top: 15px;
+}
+
+.burnt-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  animation: bounce-burnt 0.5s ease;
+}
+
+@keyframes bounce-burnt {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.burnt-label {
+  font-weight: 700;
+  color: #ef5350;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.reset-button {
   background: #ff69b4;
   color: white;
   border: none;
-  border-radius: 12px;
-  padding: 15px 30px;
-  font-size: 1.2rem;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  margin-top: 10px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(255, 105, 180, 0.3);
 }
 
-.action-button:hover:not(:disabled) {
+.reset-button:hover {
   background: #ff1493;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(255, 105, 180, 0.4);
+  transform: scale(1.05);
 }
 
-.action-button:disabled {
-  background: #ddd;
-  cursor: not-allowed;
-  box-shadow: none;
+/* Plating Station */
+.plating-section {
+  margin-top: 20px;
+}
+
+.plating-section h2 {
+  color: #ff69b4;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.plating-station {
+  min-height: 220px;
+  background: linear-gradient(135deg, #fff9f0 0%, #ffe8f0 100%);
+}
+
+.plating-station.active {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe0f0 100%);
+}
+
+.plate-hint {
+  font-size: 0.9rem;
+  color: #999;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.plate-contents {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+  min-height: 60px;
+  align-items: center;
+}
+
+.plated-item {
+  animation: slideInPlate 0.5s ease;
+}
+
+.plated-item span {
+  font-size: 2.5rem;
+  display: block;
+}
+
+@keyframes slideInPlate {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.combining {
+  margin-top: 15px;
+}
+
+.combining-animation {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ff69b4;
+  animation: sparkle 1s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
 }
 
 .combine-section {
@@ -192,7 +469,7 @@
   text-align: center;
 }
 
-.progress {
+.progress-steps {
   display: flex;
   flex-direction: column;
   gap: 10px;

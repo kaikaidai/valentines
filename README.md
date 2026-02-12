@@ -1,15 +1,24 @@
-# Valentine's Overcooked 💖
+# Iris' Valentine's Kitchen 💖
 
 A cute mini-game inspired by Overcooked where you cook a Valentine's dish and get asked a very important question!
 
 ## 🎮 How to Play
 
-1. Select an ingredient (🥩 steak or 🥔 potato)
-2. Use the action buttons to prepare them:
-   - **Cut** turns 🥩 → 🥩🔪
-   - **Boil** turns 🥔 → 🥔♨️
-3. Once both are prepared, **Combine** them to make 🍝
-4. Enjoy the surprise! 💕
+**Steak:**
+1. **Drag** 🥩 to **Chopping Board** 🔪 - wait for it to cut
+2. **Drag** cut steak to **Grill** 🔥 - watch carefully, don't burn it!
+3. **Drag** grilled steak to **Plate** 🍽️
+
+**Wheat/Pasta:**
+1. **Drag** 🌾 to **Chopping Board** 🔪 - prep the wheat
+2. **Drag** prepped wheat to **Boiling Pot** ♨️ - watch the timer!
+3. **Drag** pasta to **Plate** 🍽️
+
+Once both are plated, they automatically combine into a perfect dish! 🍝
+
+Then enjoy the surprise! 💕
+
+**Pro tip:** Both the grill and pot can burn ingredients if left too long - watch for the red flashing warning!
 
 ## 🚀 Run Locally
 
