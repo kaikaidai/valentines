@@ -1,0 +1,399 @@
+.game-container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+}
+
+.title {
+  text-align: center;
+  color: #ff1493;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+}
+
+.instructions {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.instructions p {
+  margin: 5px 0;
+}
+
+.ingredients-section h2,
+.actions-section h2 {
+  color: #ff69b4;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.ingredients {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.ingredient {
+  background: #fff5f7;
+  border: 3px solid #ffc0cb;
+  border-radius: 15px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-align: center;
+}
+
+.ingredient:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+
+.ingredient.selected {
+  border-color: #ff1493;
+  background: #ffe0f0;
+  transform: scale(1.05);
+}
+
+.ingredient.prepared {
+  background: #e8f5e9;
+  border-color: #81c784;
+}
+
+.ingredient-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.ingredient-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(255, 105, 180, 0.3);
+}
+
+.action-button:hover:not(:disabled) {
+  background: #ff1493;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 105, 180, 0.4);
+}
+
+.action-button:disabled {
+  background: #ddd;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.combine-section {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.combine-button {
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(255, 105, 180, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.combine-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 20px rgba(255, 105, 180, 0.5);
+}
+
+.dish-complete {
+  text-align: center;
+  margin: 30px 0;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dish-icon {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.dish-label {
+  font-size: 1.5rem;
+  color: #ff1493;
+  font-weight: 700;
+}
+
+.target-section {
+  background: #fff5f7;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.target-section h3 {
+  color: #ff69b4;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.step.complete {
+  border-left-color: #81c784;
+  background: #e8f5e9;
+  font-weight: 600;
+}
+
+/* Proposal Modal */
+.proposal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.proposal-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: scaleIn 0.5s ease;
+  box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.proposal-modal h1 {
+  color: #ff1493;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.proposal-modal h2 {
+  color: #ff69b4;
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+}
+
+.button-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  position: relative;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+
+.yes-button,
+.no-button {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes-button {
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+  color: white;
+  box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+}
+
+.yes-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+}
+
+.no-button {
+  background: #ddd;
+  color: #666;
+  transition: all 0.5s ease;
+}
+
+.no-button:hover {
+  background: #ccc;
+}
+
+.answer-message {
+  animation: scaleIn 0.5s ease;
+}
+
+.answer-message h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.answer-message p {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.hearts {
+  font-size: 3rem;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+.retry-button {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.retry-button:hover {
+  background: #ff1493;
+  transform: scale(1.05);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .ingredient {
+    min-width: 120px;
+    padding: 15px;
+  }
+
+  .ingredient-icon {
+    font-size: 2.5rem;
+  }
+
+  .action-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+
+  .proposal-modal {
+    padding: 30px 20px;
+  }
+
+  .proposal-modal h1 {
+    font-size: 1.5rem;
+  }
+
+  .proposal-modal h2 {
+    font-size: 1.1rem;
+  }
+}
